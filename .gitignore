@@ -1,0 +1,22 @@
+# Data - not committed (large files)
+00_data_raw/
+00_data_wrangled/
+01_data_handbooks/
+02_data_predicted/
+
+# Service files
+.env
+a.out
+
+# Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+
+# papers
+papers/references/
+
+# Logs
+logs/
+*.log

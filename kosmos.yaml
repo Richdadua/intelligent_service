@@ -1,0 +1,48 @@
+name: kosmos
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+
+  # pandas pinned; numpy — без фіксації версії, щоб tensorflow==2.20.0
+  # міг самостійно обрати сумісну версію (≥2.0 вимагається для TF 2.18+)
+  - numpy
+  - pandas=2.3.2
+
+  # interactive execution (VS Code Interactive Window / Jupyter kernel)
+  - ipykernel
+
+  # core scientific stack
+  - scipy
+  - scikit-learn
+  - matplotlib
+
+  # data I/O
+  - pyarrow          # Parquet read/write (вимога архітектури pipeline)
+  - h5py             # MATLAB 7.3 .mat файли (CWRU) та HDF5 у загальному випадку
+
+  # plotting
+  - plotnine>=0.14
+
+  # extra GBDT models
+  - xgboost
+  - catboost
+
+  # pip-only pins from Kosmos
+  - pip:
+      - lightgbm==4.6.0
+      - tensorflow==2.20.0
+
+# mamba env create -f kosmos.yaml
+# conda activate kosmos
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+# Практична порада: після встановлення torch зроби перевірку на сумісність tensorflow і tensorflow 
+# python -c "import tensorflow as tf; import torch; print(tf.__version__, torch.__version__)"
+# Якщо обидва імпорти проходять — середовище “живе”.
+
+# На сервері після першого успішного запуску зробити:
+# python -V
+# pip freeze > freeze.txt
+# перетворити freeze.txt в “остаточний” requirements.txt або environment.yml з повним pinning. І тоді можна в статтю.
